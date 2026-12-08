@@ -2,9 +2,9 @@
   "meta": {
     "title": "Massachusetts ESOPs — Form 5500",
     "form_year": 2024,
-    "data_as_of": "October 31, 2026",
-    "dol_release": "September 30, 2026",
-    "generated_utc": "2026-10-31T04:13:04+00:00",
+    "data_as_of": "December 8, 2026",
+    "dol_release": "December 1, 2026",
+    "generated_utc": "2026-12-08T21:01:37+00:00",
     "source": "U.S. Department of Labor, EFAST2 Form 5500 bulk datasets",
     "source_url": "https://www.dol.gov/agencies/ebsa/about-ebsa/our-activities/public-disclosure/foia/form-5500-datasets",
     "dashboard_url": "https://maesopdashboard.streamlit.app",
@@ -23,39 +23,39 @@
   },
   "headline": {
     "basis": "active",
-    "active_plans": 119,
-    "filed_plans": 133,
-    "excluded_inactive": 14,
+    "active_plans": 122,
+    "filed_plans": 134,
+    "excluded_inactive": 12,
     "ksop_plans": 5,
-    "total_participants": 27856,
-    "total_active_participants": 19764,
-    "total_assets": 3987805292,
-    "mean_assets_per_plan": 33510969,
-    "median_assets_per_plan": 6458729,
-    "mean_participants_per_plan": 234.1,
+    "total_participants": 28426,
+    "total_active_participants": 20226,
+    "total_assets": 3993116936,
+    "mean_assets_per_plan": 32730467,
+    "median_assets_per_plan": 6177497,
+    "mean_participants_per_plan": 233.0,
     "median_participants_per_plan": 70,
-    "aggregate_assets_per_participant": 143158,
-    "aggregate_assets_per_active_participant": 201771,
-    "median_assets_per_active_participant_per_plan": 116894,
-    "mean_assets_per_active_participant_per_plan": 227536,
-    "employer_securities": 3606344663,
-    "employer_securities_pct_of_assets": 90.4,
-    "plans_reporting_employer_securities": 112
+    "aggregate_assets_per_participant": 140474,
+    "aggregate_assets_per_active_participant": 197425,
+    "median_assets_per_active_participant_per_plan": 111677,
+    "mean_assets_per_active_participant_per_plan": 223518,
+    "employer_securities": 3606564663,
+    "employer_securities_pct_of_assets": 90.3,
+    "plans_reporting_employer_securities": 113
   },
   "typical_plan": {
     "basis": "active",
-    "plans_described": 119,
+    "plans_described": 122,
     "rows": [
       {
         "metric": "ESOP age (years since plan start)",
-        "median": 9,
-        "mean": 14,
+        "median": 9.0,
+        "mean": 14.0,
         "unit": "years"
       },
       {
         "metric": "Total participants (incl. retirees/separated)",
         "median": 70,
-        "mean": 234,
+        "mean": 233,
         "unit": "people"
       },
       {
@@ -66,14 +66,14 @@
       },
       {
         "metric": "Plan assets",
-        "median": 6458729,
-        "mean": 33510969,
+        "median": 6177497,
+        "mean": 32730467,
         "unit": "usd"
       },
       {
         "metric": "Assets per active participant (per plan)",
-        "median": 116894,
-        "mean": 227536,
+        "median": 111677,
+        "mean": 223518,
         "unit": "usd"
       }
     ]
@@ -104,8 +104,8 @@
         131,
         126,
         131,
-        134,
-        133
+        135,
+        134
       ],
       "total_participants": [
         25964,
@@ -117,8 +117,8 @@
         29024,
         29596,
         29592,
-        30222,
-        28919
+        30252,
+        29489
       ],
       "active_participants": [
         17883,
@@ -130,8 +130,8 @@
         20346,
         19644,
         19491,
-        21971,
-        19764
+        21998,
+        20226
       ],
       "total_assets": [
         1858589640,
@@ -143,8 +143,8 @@
         3838638649,
         4645061890,
         3855605197,
-        3978257542,
-        4050859873
+        3979097542,
+        4054997835
       ],
       "mean_plan_assets": [
         14634564,
@@ -156,8 +156,8 @@
         29302585,
         36865571,
         29432101,
-        29688489,
-        30457593
+        29474797,
+        30261178
       ],
       "employer_contributions": [
         58902918,
@@ -169,8 +169,8 @@
         94464032,
         109768686,
         124759229,
-        136709154,
-        134752650
+        136928112,
+        134898858
       ],
       "benefits_paid": [
         195625517,
@@ -183,7 +183,7 @@
         1057360584,
         751457725,
         309595928,
-        494934240
+        494863432
       ],
       "employer_securities": [
         1632394954,
@@ -195,8 +195,8 @@
         2898508216,
         3260363493,
         3285133967,
-        3476766996,
-        3606344663
+        3477606996,
+        3606564663
       ]
     }
   },
@@ -205,11 +205,11 @@
     "plan_assets": [
       {
         "label": "< $1M",
-        "count": 14
+        "count": 16
       },
       {
         "label": "$1M - $5M",
-        "count": 40
+        "count": 41
       },
       {
         "label": "$5M - $10M",
@@ -239,7 +239,7 @@
     "participant_counts": [
       {
         "label": "< 50",
-        "count": 40
+        "count": 41
       },
       {
         "label": "50 - 100",
@@ -251,7 +251,7 @@
       },
       {
         "label": "250 - 500",
-        "count": 12
+        "count": 14
       },
       {
         "label": "500 - 1,000",
@@ -282,9 +282,9 @@
       },
       {
         "era": "1990-1999",
-        "plans": 14,
-        "participants": 6066,
-        "assets": 851174780
+        "plans": 15,
+        "participants": 6331,
+        "assets": 852206148
       },
       {
         "era": "2000-2009",
@@ -294,15 +294,15 @@
       },
       {
         "era": "2010-2019",
-        "plans": 35,
-        "participants": 7140,
-        "assets": 1509231867
+        "plans": 36,
+        "participants": 7412,
+        "assets": 1509374181
       },
       {
         "era": "2020-present",
-        "plans": 38,
-        "participants": 6607,
-        "assets": 646604539
+        "plans": 39,
+        "participants": 6640,
+        "assets": 650742501
       }
     ]
   },
@@ -317,27 +317,27 @@
       {
         "decade": "1980s",
         "plans": 10,
-        "pct_of_active": 8.4
+        "pct_of_active": 8.2
       },
       {
         "decade": "1990s",
-        "plans": 14,
-        "pct_of_active": 11.8
+        "plans": 15,
+        "pct_of_active": 12.3
       },
       {
         "decade": "2000s",
         "plans": 19,
-        "pct_of_active": 16.0
+        "pct_of_active": 15.6
       },
       {
         "decade": "2010s",
-        "plans": 35,
-        "pct_of_active": 29.4
+        "plans": 36,
+        "pct_of_active": 29.5
       },
       {
         "decade": "2020s",
-        "plans": 38,
-        "pct_of_active": 31.9
+        "plans": 39,
+        "pct_of_active": 32.0
       }
     ]
   },
@@ -346,18 +346,18 @@
     "sectors": [
       {
         "sector": "Manufacturing",
-        "plans": 29,
-        "participants": 5665,
-        "assets": 1073458407,
-        "avg_account_balance": 189490,
+        "plans": 31,
+        "participants": 6202,
+        "assets": 1074632089,
+        "avg_account_balance": 173272,
         "include_in_balance_table": true
       },
       {
         "sector": "Professional & Technical Services",
-        "plans": 23,
-        "participants": 5131,
-        "assets": 410461105,
-        "avg_account_balance": 79996,
+        "plans": 24,
+        "participants": 5164,
+        "assets": 410900063,
+        "avg_account_balance": 79570,
         "include_in_balance_table": true
       },
       {
@@ -404,8 +404,8 @@
         "sector": "Information & Technology",
         "plans": 2,
         "participants": 1133,
-        "assets": 18629313,
-        "avg_account_balance": 16442,
+        "assets": 22328317,
+        "avg_account_balance": 19707,
         "include_in_balance_table": true
       },
       {
@@ -435,9 +435,9 @@
     ],
     "avg_account_balance_min_plans": 2,
     "totals": {
-      "plans": 119,
-      "participants": 27856,
-      "assets": 3987805292
+      "plans": 122,
+      "participants": 28426,
+      "assets": 3993116936
     }
   },
   "plans": [
@@ -850,6 +850,18 @@
       "employer_securities": 19572400.0
     },
     {
+      "plan_name": "COURTSMART DIGITAL SYSTEMS EMPLOYEE STOCK OWNERSHIP PLAN",
+      "sponsor": "CourtSmart Digital Systems Inc.",
+      "city": "North Chelmsford",
+      "industry": "Information & Technology",
+      "plan_year_started": 2020,
+      "is_ksop": false,
+      "total_participants": 27,
+      "active_participants": 22,
+      "total_assets": 19323645.0,
+      "employer_securities": 15615017.0
+    },
+    {
       "plan_name": "SYMMES MAINI & MCKEE ASSOCIATES, INC. EMPLOYEE STOCK OWNERSHIP PLAN",
       "sponsor": "Symmes Maini & McKee Associates, Inc.",
       "city": "Cambridge",
@@ -872,18 +884,6 @@
       "active_participants": 175,
       "total_assets": 15949029.0,
       "employer_securities": 15948048.0
-    },
-    {
-      "plan_name": "COURTSMART DIGITAL SYSTEMS EMPLOYEE STOCK OWNERSHIP PLAN",
-      "sponsor": "CourtSmart Digital Systems Inc.",
-      "city": "North Chelmsford",
-      "industry": "Information & Technology",
-      "plan_year_started": 2020,
-      "is_ksop": false,
-      "total_participants": 27,
-      "active_participants": 22,
-      "total_assets": 15624641.0,
-      "employer_securities": 15615017.0
     },
     {
       "plan_name": "SALLOP INSURANCE EMPLOYEE STOCK OWNERSHIP PLAN",
@@ -1690,6 +1690,18 @@
       "employer_securities": 930000.0
     },
     {
+      "plan_name": "THE L.S. STARRETT COMPANY EMPLOYEE STOCK OWNERSHIP PLAN",
+      "sponsor": "The L.S. Starrett Company",
+      "city": "Athol",
+      "industry": "Manufacturing",
+      "plan_year_started": 1994,
+      "is_ksop": false,
+      "total_participants": 265,
+      "active_participants": 165,
+      "total_assets": 1031368.0,
+      "employer_securities": null
+    },
+    {
       "plan_name": "DIETZ & COMPANY ARCHITECTS EMPLOYEE STOCK OWNERSHIP PLAN",
       "sponsor": "Dietz & Company Architects, Inc.",
       "city": "Springfield",
@@ -1810,6 +1822,18 @@
       "employer_securities": 58000.0
     },
     {
+      "plan_name": "HOBBS MADISON, INC. EMPLOYEE STOCK OWNERSHIP PLAN",
+      "sponsor": "Hobbs Madison, Inc.",
+      "city": "Harvard",
+      "industry": "Professional & Technical Services",
+      "plan_year_started": 2022,
+      "is_ksop": false,
+      "total_participants": 33,
+      "active_participants": 25,
+      "total_assets": 438958.0,
+      "employer_securities": 220000.0
+    },
+    {
       "plan_name": "SPEC EMPLOYEE STOCK OWNERSHIP PLAN",
       "sponsor": "SPEC Process Engineering & Construction, Inc.",
       "city": "Tewksbury",
@@ -1843,6 +1867,18 @@
       "total_participants": 28,
       "active_participants": 19,
       "total_assets": 145245.0,
+      "employer_securities": null
+    },
+    {
+      "plan_name": "THE L.S. STARRETT COMPANY 2013 EMPLOYEE STOCK OWNERSHIP PLAN AND TRUST",
+      "sponsor": "The L.S. Starrett Company",
+      "city": "Athol",
+      "industry": "Manufacturing",
+      "plan_year_started": 2013,
+      "is_ksop": false,
+      "total_participants": 272,
+      "active_participants": 272,
+      "total_assets": 142314.0,
       "employer_securities": null
     },
     {

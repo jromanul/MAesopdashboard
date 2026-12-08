@@ -12,11 +12,11 @@ numbers are identical by construction.
 Two population bases appear in the output, and mixing them up is the single
 easiest way to publish a wrong number, so each block states which one it uses:
 
-  active (119 for 2024) - plans reporting at least one active participant, minus
+  active (122 for 2024) - plans reporting at least one active participant, minus
       a short list of known defunct/wind-down plans. Answers "how many working
       Massachusetts ESOPs are there". Every per-plan average and the whole
       industry section uses this.
-  filed (133 for 2024) - every ESOP that filed a Form 5500 for the year,
+  filed (134 for 2024) - every ESOP that filed a Form 5500 for the year,
       including plans winding down. Answers "how many ESOPs filed". The
       year-over-year trend series uses this, because a trend line has to count
       the same way in every year and prior years cannot be re-adjudicated.

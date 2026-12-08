@@ -149,6 +149,11 @@ ESOP_WITHOUT_CODE: dict[tuple[str, str], tuple] = {
     ("471084653", "2"): ({2015}, False,
                          "MIS Training Institute ESOP: the plan held company stock into 2015, "
                          "repaid its ESOP loan, and was renamed a profit-sharing plan (coded 2E)"),
+    ("43175021", "2"): ({2025}, False,
+                        "Boston Brace International ESOP: sold its company stock during 2024 "
+                        "($7.4M paid out) and filed its final return for 2025 (0 participants, "
+                        "the last $2.1M distributed) coded 2I2E only; its 2014-2024 returns "
+                        "carry 2O or 2P with 2Q"),
 }
 
 
@@ -197,6 +202,12 @@ NEW_COMPANY_NAMES: dict = {
     "200508239": ("Wildlife Acoustics, Inc.", "Maynard"),
     "921304786": ("FE Holdings, Inc.", "Mansfield"),
     "931156047": ("Atlantic Holdings, Inc. (Atlantic Sintered)", "Wrentham"),
+    # New to the dataset in the December 2026 refresh (DOL release of December 1, 2026).
+    "20559687": ("Hobbs Madison, Inc.", "Harvard"),
+    "41978230": ("Winchester Savings Bank", "Winchester"),
+    "42669288": ("The O'Connell Companies, Inc.", "Holyoke"),
+    "330967890": ("SVN International", "Brookline"),
+    "813169080": ("Sage Analysis Group, Inc.", "Boston"),
 }
 
 # A city as one return spells it (a typo or an abbreviation), and the spelling
