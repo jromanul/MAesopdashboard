@@ -33,9 +33,13 @@ logger = logging.getLogger(__name__)
 # These are excluded from Overview metrics but still appear in the full dataset
 # and Year-over-Year analysis.
 # Plans excluded from "active" figures on top of the 0-active-participants rule.
-# Every entry below also reports zero active participants, so _zombie_clause()
-# would exclude them anyway; the list is kept as a documented safety net in case
-# a wind-down plan reports stray actives.
+# Every entry below reports zero active participants in 2024, the latest
+# complete year, so _zombie_clause() would exclude them then anyway; the list is
+# kept as a documented safety net in case a wind-down plan reports stray
+# actives. The exclusion is by EIN in every year, so it also drops earlier
+# years in which a plan still had actives (Green International Affiliates'
+# 2017-2023 rows, 90 active in 2023; Tri-Wire's 2016-2020): only the latest
+# complete year's active figures are published.
 #
 # Removed 2026-08-06: Process Cooling Systems (EIN 42760904), which had been
 # listed as "$0 assets, 59 active". Its 2024 return reports 67 participants, 59
@@ -52,6 +56,26 @@ ZOMBIE_PLAN_EINS: set[str] = {
     "43484613",   # Tri-Wire ($62 assets, 0 active, 539 total participants)
     "42501424",   # B&B Engineering Corporation (0 active)
 }
+
+# The same plan stored under a new EIN or plan number from the open form year
+# on, keyed by the new (EIN, plan number) with leading zeros stripped, mapped to
+# the key of its latest complete year. A year-over-year join on (EIN, plan
+# number) would otherwise read each as one plan ending and another starting.
+# Identity changes inside 2014-2024 need no entry: only the latest complete
+# year is compared with the one before (Trends, "Reading the latest year").
+PLAN_EARLIER_KEY: dict[tuple[str, str], tuple[str, str]] = {
+    ("43402479", "2"): ("43221989", "2"),  # RCM Services: new EIN from 2025 (LAST_RPT 043221989/002)
+    ("43298009", "3"): ("43298009", "2"),  # Northern Construction Holding: plan 003 from 2025
+    ("43408953", "1"): ("43408953", "2"),  # Halloran Consulting: back to plan 001 in 2025
+}
+
+
+def plan_key(ein, plan_num) -> tuple[str, str]:
+    """(EIN, plan number) without leading zeros, followed back to the plan's
+    key in its latest complete year (PLAN_EARLIER_KEY)."""
+    k = (str(ein or "").lstrip("0"), str(plan_num or "").lstrip("0") or "1")
+    return PLAN_EARLIER_KEY.get(k, k)
+
 
 NAICS_SECTORS = {
     "11": "Agriculture, Forestry, Fishing",

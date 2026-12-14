@@ -1,4 +1,7 @@
 bucket,sponsor_name,city,ein,plan_num,source,participants,detail
 EXCLUDED,"CRANE NXT, CO.",WALTHAM,880706021,001,F_5500,2528.0,"Crane NXT, Co. (NYSE: CXT) - 'CRANE NXT, CO. SAVINGS AND INVESTMENT PLAN'"
 EXCLUDED,"MANGANARO NORTH AMERICA, INC.",WOBURN,842403043,003,F_5500,203.0,"not Massachusetts-based: Manganaro North America is run from Beltsville, MD (its executives, back office and the same EIN's 401(k) all file from there); the ESOP's Woburn address is its Manganaro Northeast subsidiary's office"
+EXCLUDED,CABOT CORPORATION,BILLERICA,042271897,022,F_5500,1748.0,"Cabot Corporation (NYSE: CBT) - 'CABOT 401(K) PLAN', 2O alongside 2J/2K"
 EXCLUDED,"FORGE GROUP, INC.",WORCESTER,880825163,003,F_5500,26.0,"not Massachusetts-based: Forge Group, Inc. is a Maryland/DC insurance holding company (Chevy Chase / Bethesda); its returns use a Worcester P.O. box"
+EXCLUDED,WATERS TECHNOLOGIES CORPORATION,MILFORD,043234558,002,F_5500,4390.0,Waters Technologies (NYSE: WAT) - 'THE WATERS EMPLOYEE INVESTMENT PLAN'
+EXCLUDED,BRAIT BUILDERS CORPORATION,MARSHFIELD,043200597,003,F_5500,33.0,"Brait Builders: the ESOP paid out $31.6M during 2024 and held no company stock at the end of that year; its 2025 return renames plan 003 a profit-sharing plan, coded 3I2I2E with no ESOP code and no company stock, and is not a final return. An ordinary plan from 2025, as Haberman's from 2018 and MIS Training Institute's from 2016"

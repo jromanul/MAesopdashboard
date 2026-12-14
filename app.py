@@ -697,7 +697,7 @@ if f5500_summaries:
         # Year-over-year change in participants, split between plans that filed in
         # both years and plans that filed in only one, so the note follows the data.
         def _ptcp_by_plan(y):
-            return {(str(r["ein"]).lstrip("0"), str(r["plan_num"]).lstrip("0")):
+            return {form5500_analysis.plan_key(r["ein"], r["plan_num"]):
                     r["total_participants"] or 0
                     for r in form5500_analysis.get_ma_filings(y)}
         _cur_p, _prv_p = _ptcp_by_plan(latest_year), _ptcp_by_plan(latest_year - 1)
@@ -948,10 +948,11 @@ if f5500_summaries:
             _grp = _grp.rename(columns={"industry_sector": "Industry",
                                         "_p": "Participants", "_a": "Total Assets"})
             # Ordered by plan count so the rows line up with the sector chart above,
-            # which is what a reader compares this against. Balance is broken out per
-            # row, so it does not also need to drive the ordering.
+            # which is what a reader compares this against; ties break by name, as
+            # they do in the chart (get_ma_filings_by_industry) and the export.
+            # Balance is broken out per row, so it does not also drive the ordering.
             _grp = _grp[_grp["Plans"] >= 2].sort_values(
-                ["Plans", "Avg Account Balance"], ascending=[False, False])
+                ["Plans", "Industry"], ascending=[False, True])
             # The balance leads, so it stays in view on a phone without scrolling.
             _gdisp = _grp[["Industry", "Avg Account Balance", "Plans", "Participants",
                            "Total Assets"]].copy()

@@ -27,14 +27,14 @@ in the JSON declares which one it uses in a `"basis"` field.
 
 | basis | 2024 value | means | use it for |
 |---|---|---|---|
-| `active` | **119 plans** | reporting at least one active participant, minus known defunct/wind-down plans | "how many working MA ESOPs", every per-plan average, all industry views |
-| `filed` | **133 plans** | every ESOP that filed for the year, including plans winding down | the year-over-year trend lines |
+| `active` | **122 plans** | reporting at least one active participant, minus known defunct/wind-down plans | "how many working MA ESOPs", every per-plan average, all industry views |
+| `filed` | **134 plans** | every ESOP that filed for the year, including plans winding down | the year-over-year trend lines |
 
 The trend series uses `filed` because a trend line has to count the same way in
 every year, and earlier years cannot be re-adjudicated. Everything else uses
-`active`. **Do not put 119 and 133 on the same chart**, and label any headline
+`active`. **Do not put 122 and 134 on the same chart**, and label any headline
 figure with which one it is. If you show a single "number of MA ESOPs", use
-**119** and call it *active* plans.
+**122** and call it *active* plans.
 
 ## What to build
 
@@ -44,15 +44,15 @@ One page, these sections in order. Titles are suggestions; the numbers are not.
 
 Five or six stat tiles:
 
-- **119** Active MA ESOPs — `active_plans`
-- **27,856** Participants — `total_participants`
+- **122** Active MA ESOPs — `active_plans`
+- **28,426** Participants — `total_participants`
 - **$3.99B** Total assets — `total_assets`
-- **$6.46M** Median plan size — `median_assets_per_plan`
-- **$116,894** Median assets per active participant — `median_assets_per_active_participant_per_plan`
-- **$143,158** Assets per participant (aggregate) — `aggregate_assets_per_participant`
+- **$6.18M** Median plan size — `median_assets_per_plan`
+- **$111,677** Median assets per active participant — `median_assets_per_active_participant_per_plan`
+- **$140,474** Assets per participant (aggregate) — `aggregate_assets_per_participant`
 
 The medians are the ones that describe a *typical* plan. Means are in the same
-object (`mean_assets_per_plan` is **$33.5M**) but are pulled far above the typical
+object (`mean_assets_per_plan` is **$32.7M**) but are pulled far above the typical
 plan by a handful of very large ESOPs — Consigli alone is $729M. If you show only
 one, show the median. If you show both, label them.
 
@@ -71,25 +71,25 @@ row is `years`, `people` or `usd` so you can format without parsing the label.
 - Total assets — `total_assets`
 - Contributions vs distributions — `employer_contributions` and `benefits_paid` as grouped bars
 
-Note that 2024's participant series dip against 2023 (by 1,303 total and 2,207
-active). Nearly all of the dip is at plans that filed in both years, chiefly a few
-plans shrinking or winding down (Abt Global, Harpoon Brewery, both L.S. Starrett
-plans); plans entering and leaving the dataset add participants on net. Do not
+Note that 2024's participant series dip against 2023 (by 763 total and 1,772
+active). The dip is entirely at plans that filed in both years, chiefly Abt
+Global and Harpoon Brewery shrinking and Brookline Bancorp's active count
+falling; plans entering and leaving the dataset add participants on net. Do not
 annotate it as a statewide decline in employee ownership.
 
 ### 4. Distributions — from `distributions`
 
 Two histograms, `plan_assets` and `participant_counts`. Each is an ordered array
-of `{label, count}`; both sum to 119. Render in array order — the labels are
+of `{label, count}`; both sum to 122. Render in array order — the labels are
 ranges, so alphabetical or by-value sorting will scramble them.
 
 ### 5. Formation cohorts and decade shares — from `formation_cohorts`, `decade_shares`
 
-`cohorts` gives plans, participants and assets per era (sums to 119). `decades`
+`cohorts` gives plans, participants and assets per era (sums to 122). `decades`
 gives plans and `pct_of_active` per decade. Each percentage is rounded to one
 decimal, so after a data refresh the column can sum to 99.9% or 100.1%. Do not
 "fix" this by normalising; if a total is displayed, either show 100% as a label
-or sum the raw plan counts (119) instead.
+or sum the raw plan counts (122) instead.
 
 ### 6. Industry — from `industry.sectors`
 
@@ -97,7 +97,7 @@ Already sorted by plan count descending, which is the order to render. Each entr
 has `sector`, `plans`, `participants`, `assets`, `avg_account_balance` and
 `include_in_balance_table`.
 
-- Sector bar chart — `plans` (all 11 sectors, sums to 119)
+- Sector bar chart — `plans` (all 11 sectors, sums to 122)
 - Average account balance table — `avg_account_balance`, filtered to rows where
   `include_in_balance_table` is true (8 of the 11 sectors). A one-plan sector's
   "average" is just that plan and reads as a sector characteristic when it is
@@ -107,9 +107,9 @@ has `sector`, `plans`, `participants`, `assets`, `avg_account_balance` and
 
 ### 7. Optional: plan roster — from `plans`
 
-All 119 active plans, sorted by assets descending, with sponsor, city, industry,
+All 122 active plans, sorted by assets descending, with sponsor, city, industry,
 participants and assets. Useful for a sortable table or a "largest plans" list.
-`employer_securities` is `null` for the six plans that left the line blank (see below).
+`employer_securities` is `null` for the eight plans that left the line blank (see below).
 
 ## Labelling rules — these prevent published errors
 
@@ -126,8 +126,8 @@ Carry these into any tooltip, footnote or methodology blurb:
    re-fetch it: earlier files used the start-of-year total, line 5.)
 
 2. **`employer_securities`: null is not zero.** Company stock comes from Schedule H
-   line 1d(1) for large plans and Schedule I line 3d for small plans. 112 of the
-   119 active plans report a positive value; one reports $0 and six leave the line
+   line 1d(1) for large plans and Schedule I line 3d for small plans. 113 of the
+   122 active plans report a positive value; one reports $0 and eight leave the line
    blank (`null`). Before the October 2026 refresh only Schedule H was read, so
    only 34 plans carried a figure — if you cached the old file, re-fetch it.
 
@@ -147,18 +147,25 @@ After wiring it up, these should appear on screen. If any differ, something is
 being re-derived that should have been read straight from the file:
 
 ```
-active plans                    119
-filed plans                     133
-total participants           27,856
-total assets         $3,987,805,292
-median plan assets       $6,458,729
-median $/active participant $116,894
-employer securities  $3,606,344,663   (112 of 119 plans)
+active plans                    122
+filed plans                     134
+total participants           28,426
+total assets         $3,993,116,936
+median plan assets       $6,177,497
+median $/active participant $111,677
+employer securities  $3,606,564,663   (113 of 122 plans)
 trend years               2014–2024   (11 points)
-industry sectors                 11   (plans sum to 119)
+industry sectors                 11   (plans sum to 122)
 ```
 
-Top three sectors by plan count: Manufacturing (29), Professional & Technical
-Services (23), Construction (20). (Exports generated before October 29, 2026 carried
+Top three sectors by plan count: Manufacturing (31), Professional & Technical
+Services (24), Construction (20). (Exports generated before October 29, 2026 carried
 the industry codes as filed for 2024 rather than the website-checked ones, and
 showed 13 sectors; re-fetch.)
+
+If your copy shows 119 active / 133 filed plans, or a `meta.dol_release` of
+September 30, 2026, it predates the December 2026 refresh (DOL's December 1, 2026
+release); re-fetch. That refresh added Hobbs Madison's late-filed 2024 return and
+both L.S. Starrett ESOPs' amended 2024 returns, which report 165 and 272 active
+participants where the originals reported none, and took CourtSmart Digital
+Systems' amended 2024 return (assets $15.6M -> $19.3M).

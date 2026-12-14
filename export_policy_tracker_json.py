@@ -12,11 +12,11 @@ numbers are identical by construction.
 Two population bases appear in the output, and mixing them up is the single
 easiest way to publish a wrong number, so each block states which one it uses:
 
-  active (119 for 2024) - plans reporting at least one active participant, minus
+  active (122 for 2024) - plans reporting at least one active participant, minus
       a short list of known defunct/wind-down plans. Answers "how many working
       Massachusetts ESOPs are there". Every per-plan average and the whole
       industry section uses this.
-  filed (133 for 2024) - every ESOP that filed a Form 5500 for the year,
+  filed (134 for 2024) - every ESOP that filed a Form 5500 for the year,
       including plans winding down. Answers "how many ESOPs filed". The
       year-over-year trend series uses this, because a trend line has to count
       the same way in every year and prior years cannot be re-adjudicated.
@@ -78,7 +78,7 @@ def build():
         "active_plans": len(active),
         "filed_plans": len(filed),
         "excluded_inactive": len(filed) - len(active),
-        "ksop_plans": sum(1 for r in filed if r.get("is_ksop")),
+        "ksop_plans": sum(1 for r in active if r.get("is_ksop")),  # the block's basis
         "total_participants": total_parts,
         "total_active_participants": total_active,
         "total_assets": round(total_assets),
