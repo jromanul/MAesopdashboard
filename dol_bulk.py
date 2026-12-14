@@ -168,7 +168,10 @@ VARIANTS = ("Latest", "All")
 
 # EFAST2 processing status of a submission. Accepted returns are preferred; a
 # rejected one stands only when no accepted version exists (Atlantic Sintered's
-# 2024 return was never accepted, but the plan and its figures are real).
+# 2024 return was never accepted, but the plan and its figures are real). Four
+# tracked plan-years rest on a rejected-only return: Atlantic Sintered 2024,
+# Washburn-Garfield 2019, and the short final years of Infoscitex 2017 and
+# Wellesley Bank 2021 (each filed on the previous year's form, 0 participants).
 # PROCESSING_STOPPED submissions were never processed and are not filings.
 STATUS_RANK = {"FILING_RECEIVED": 2, "": 2, "FILING_ERROR": 1}
 
@@ -465,8 +468,11 @@ def canonical_return(form_year: int, returns: list[dict]) -> dict:
     ESOP code; an accepted rather than rejected submission; a full rather than
     short plan year (Savogran 2024 filed a full
     year and a one-day-later short final year; Erland 2023 a short transition
-    year and then its new Nov-Oct fiscal year); then the later plan year and
-    the later receipt date.
+    year and then its new Nov-Oct fiscal year); then the later plan year, the
+    later receipt date and, for versions received the same day, the later
+    ACK_ID (it begins with the submission's timestamp), so the choice never
+    depends on the order the files are read (Scientific Systems 2023 filed an
+    original and an amendment the same day).
     """
     def rank(x):
         return (plan_year(x["plan_year_begin"]) == str(form_year),
@@ -474,7 +480,8 @@ def canonical_return(form_year: int, returns: list[dict]) -> dict:
                 STATUS_RANK.get(x.get("filing_status", ""), 0),
                 x["short_year"] != "1",
                 x["plan_year_begin"],
-                x["date_received"])
+                x["date_received"],
+                x.get("ack_id") or "")
     return max(returns, key=rank)
 
 

@@ -2,9 +2,9 @@
   "meta": {
     "title": "Massachusetts ESOPs — Form 5500",
     "form_year": 2024,
-    "data_as_of": "December 8, 2026",
+    "data_as_of": "December 14, 2026",
     "dol_release": "December 1, 2026",
-    "generated_utc": "2026-12-08T21:01:37+00:00",
+    "generated_utc": "2026-12-14T18:59:31+00:00",
     "source": "U.S. Department of Labor, EFAST2 Form 5500 bulk datasets",
     "source_url": "https://www.dol.gov/agencies/ebsa/about-ebsa/our-activities/public-disclosure/foia/form-5500-datasets",
     "dashboard_url": "https://maesopdashboard.streamlit.app",

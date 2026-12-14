@@ -31,18 +31,25 @@ WHAT IT FOUND
      and $22.4M of company stock), SVN International (Brookline) and Sage
      Analysis Group (Boston), both leveraged ESOPs effective 2025, and Hobbs
      Madison (see 2). Their names are in scan_dol_filers.NEW_COMPANY_NAMES.
-   - Boston Brace International's final return. The ESOP sold its company
-     stock during 2024 ($7.4M paid out) and its 2025 return, distributing the
-     last $2.1M, is coded 2I2E only, so the code test cannot see it. Recorded in
-     scan_dol_filers.ESOP_WITHOUT_CODE, as Picis's uncoded final return is.
-   2025 stays the open form year: 102 of the 122 plans active in 2024 have a
-   2025 return on file. Of the other 20, 16 run fiscal plan years whose 2025
-   returns are not due, with an extension, until 2027 (among them Shawmut
-   Group, both New England Biolabs plans, Web Industries, Physical Sciences and
-   International Data Group); four calendar-year plans (Abt Global, Atlantic
-   Sintered, Brait Builders, RCM Services) passed their October 15, 2026
-   deadline and may arrive in a later release. Counting 2025 now would show a
-   false decline on the Trends page.
+   - Boston Brace International's final return. The company was sold in
+     January 2024; the ESOP's company stock left the plan during that year
+     ($4.2M at the start, none at the end, $7.4M paid out), and its 2025
+     return, distributing the last $2.1M, is coded 2I2E only, so the code test
+     cannot see it. Recorded in scan_dol_filers.ESOP_WITHOUT_CODE, as Picis's
+     uncoded final return is.
+   2025 stays the open form year. [Corrected by the December 2026 audit,
+   apply_2026_12_audit.py; this paragraph first said 102 of 122 and named four
+   calendar-year plans as unfiled.] 103 of the 122 plans active in 2024 have
+   a 2025 return in the database (RCM Services' under its new EIN 043402479;
+   Northern Construction's under plan 003), and Abt Global's, mailed from
+   Maryland, joined them in the audit (104). Of the other 18, 16 run fiscal
+   plan years whose 2025 returns are not due, with an extension, until 2027
+   (among them Shawmut Group, both New England Biolabs plans, Web Industries,
+   Physical Sciences and International Data Group). Brait Builders filed a
+   2025 return for the plan renamed a profit-sharing plan, with no ESOP code
+   (not counted; scan_dol_filers.KNOWN_NOT_TRACKED). Only Atlantic Sintered,
+   a calendar-year plan, has filed nothing for 2025. Counting 2025 now would
+   show a false decline on the Trends page.
 
 2. HOBBS MADISON, INC. (Harvard), 2023 AND 2024: its ESOP (plan 002, a
    leveraged S-corporation ESOP effective January 1, 2022) filed its 2023,
@@ -66,7 +73,9 @@ WHAT IT FOUND
 EFFECT ON THE DASHBOARD (form year 2024, the headline year)
    Filed plans 133 -> 134; active plans 119 -> 122; participants in active plans
    27,856 -> 28,426; assets of active plans $3.988B -> $3.993B. Form year 2023:
-   134 -> 135 filed, 121 -> 122 active. No figure for 2014-2022 changes.
+   134 -> 135 filed, 120 -> 121 active (first given as 121 -> 122, a count that
+   left in Green International Affiliates, which ZOMBIE_PLAN_EINS excludes).
+   No figure for 2014-2022 changes.
 
 NOT CHANGED, FOR THE OWNER TO REVIEW
    - Industry codes of the five new sponsors are as filed (not yet checked

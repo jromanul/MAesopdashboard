@@ -101,6 +101,11 @@ KNOWN_NOT_TRACKED: dict[tuple[str, str], tuple] = {
                         "Haberman Insurance: the 401(k) and ESOP was renamed '401(K) PROFIT SHARING' "
                         "and sold its company stock during 2017 (counted for 2017); from 2018 it is "
                         "an ordinary 401(k)"),
+    ("471084653", "2"): ({2016, 2017},
+                         "MIS Training Institute: the ESOP repaid its loan and was renamed a "
+                         "profit-sharing plan during 2015 (counted for 2015); its 2016 return and "
+                         "2017 final return are on the 5500-SF, which a plan holding company stock "
+                         "cannot file, coded 2E with no ESOP code. An ordinary plan from 2016"),
     # Bank ESOPs at publicly traded or acquired banks are counted like every
     # other ESOP (owner's decision, 2026-10-28): Wellesley Bank, Peoples Federal
     # and Chicopee's 2017 final return, once excluded here as "investor-owned",
@@ -126,6 +131,12 @@ KNOWN_NOT_TRACKED: dict[tuple[str, str], tuple] = {
                                 "plan number 002 and rejected, then re-filed as plan 004, which is "
                                 "tracked. Scoped by plan name: the 401(k) files under 002 every year",
                         "EMPLOYEE STOCK OWNERSHIP"),
+    # Reviewed December 2026 against DOL's December 1, 2026 release.
+    ("43200597", "3"): ({2025}, "Brait Builders: the ESOP paid out $31.6M during 2024 and held no "
+                                "company stock at the end of that year; its 2025 return renames plan "
+                                "003 a profit-sharing plan, coded 3I2I2E with no ESOP code and no "
+                                "company stock, and is not a final return. An ordinary plan from 2025, "
+                                "as Haberman's from 2018 and MIS Training Institute's from 2016"),
 }
 
 # ESOP plan-years whose return carries no ESOP code (2O/2P/2Q), reviewed one by
@@ -150,10 +161,10 @@ ESOP_WITHOUT_CODE: dict[tuple[str, str], tuple] = {
                          "MIS Training Institute ESOP: the plan held company stock into 2015, "
                          "repaid its ESOP loan, and was renamed a profit-sharing plan (coded 2E)"),
     ("43175021", "2"): ({2025}, False,
-                        "Boston Brace International ESOP: sold its company stock during 2024 "
-                        "($7.4M paid out) and filed its final return for 2025 (0 participants, "
-                        "the last $2.1M distributed) coded 2I2E only; its 2014-2024 returns "
-                        "carry 2O or 2P with 2Q"),
+                        "Boston Brace International ESOP: the company was sold in January 2024 "
+                        "and the plan's company stock left it that year ($7.4M paid out); its "
+                        "final return, for 2025 (0 participants, the last $2.1M distributed), "
+                        "is coded 2I2E only; its 2014-2024 returns carry 2O or 2P with 2Q"),
 }
 
 
@@ -200,7 +211,7 @@ NEW_COMPANY_NAMES: dict = {
     "43444078": ("BostonBean Coffee Company, Inc.", "Woburn"),
     "364615460": ("Helical Drilling, Inc.", "Braintree"),
     "200508239": ("Wildlife Acoustics, Inc.", "Maynard"),
-    "921304786": ("FE Holdings, Inc.", "Mansfield"),
+    "921304786": ("FE Holdings, Inc. (InTransit Container)", "Mansfield"),  # as SPONSOR_NAMES
     "931156047": ("Atlantic Holdings, Inc. (Atlantic Sintered)", "Wrentham"),
     # New to the dataset in the December 2026 refresh (DOL release of December 1, 2026).
     "20559687": ("Hobbs Madison, Inc.", "Harvard"),
@@ -414,6 +425,13 @@ REVIEWED_NAICS: dict[str, str] = {
     "42631963": "325414",   # New England Biolabs, Inc.
     "10367721": "311230",   # New England Natural Bakers, Inc.
     "41682990": "325998",   # Nye Lubricants, Inc.
+    # December 2026, new sponsors: O'Connell files the holding company's 551112;
+    # coded, as the other construction holding companies are, by its operating
+    # business, the general contractor Daniel O'Connell's Sons (Holyoke). Sage
+    # files the padded 541600; 541611 is the primary code of its federal (SAM)
+    # registration.
+    "42669288": "236220",   # The O'Connell Companies, Inc.
+    "813169080": "541611",  # Sage Analysis Group, Inc.
     "42699206": "424130",   # Packaging Consultants, Inc.
     "42170946": "339930",   # Paul K. Guillow, Inc.
     "364375169": "513210",  # Picis, Inc. (Optum Clinical Solutions)
@@ -433,6 +451,17 @@ REVIEWED_NAICS: dict[str, str] = {
 
 VERIFIED_NAICS_FROM = 2014
 VERIFIED_NAICS: dict[str, str] = {**REVIEWED_NAICS, **OWNER_VERIFIED_NAICS}
+
+# Industry codes of plans filed under another company's EIN (an acquirer that
+# wound the plan down), keyed by (EIN, plan number), since the EIN-keyed lists
+# above would give the plan its filer's code. Each is the code the plan's own
+# returns report, which is also the bank's code in its earlier years. Reviewed
+# December 2026: these rows had taken the acquirer's 522110.
+PLAN_NAICS: dict[tuple[str, str], str] = {
+    ("41782600", "3"): "522120",  # East Boston Savings Bank, filed by Rockland Trust 2021-2022
+    ("41782600", "4"): "522120",  # Central Co-operative Bank, filed by Rockland Trust 2014
+    ("41802790", "4"): "522120",  # Georgetown Savings Bank, filed by Salem Five 2017-2018
+}
 
 # Plans whose return address is not where the covered company is based. Only
 # Massachusetts-based ESOPs are counted (owner's decision, 2026-10-28), and
@@ -473,6 +502,12 @@ MA_BASED_OVERRIDES: dict[tuple[str, str], tuple] = {
     ("41663150", "20"): (None, True, ("Amesbury", "01913"),
                          "the same Essex County Gas Company ESOP, filed by National Grid USA "
                          "Service Company from 2018"),
+    ("934368162", "2"): ({2025}, True, ("Cambridge", "021381192"),
+                         "Abt Global (Abt Associates): its 2025 ESOP return is mailed from the "
+                         "Rockville, MD office, but the owner's October 2026 review found the "
+                         "company headquartered in Cambridge, and the same EIN's welfare plan and "
+                         "Abt's profit-sharing plan filed their 2025 returns from 10 Fawcett St, "
+                         "Cambridge; every earlier ESOP return was mailed from there too"),
     # Massachusetts banks whose ESOP was wound down by a Massachusetts acquirer
     # filing from its own city. They are counted either way; the row carries
     # the bank's home city (from its own last return) as the entries above do,
@@ -649,6 +684,28 @@ def sf_esop_returns(year: int) -> dict:
     return out
 
 
+def sf_returns_for_keys(year: int, keys: set) -> dict:
+    """{(ein, pn): [return, ...]} for the year's Form 5500-SF returns (Latest and
+    All) filed under the given plan keys, whatever their codes or address: a
+    tracked plan that moves to the short form can carry no ESOP code, so it is
+    found here rather than by the code test."""
+    out: dict = {}
+    seen: set = set()
+    for variant in dol_bulk.VARIANTS:
+        if not keys or not dol_bulk.has_zip(year, "F_5500_SF", variant):
+            continue
+        for r in dol_bulk.iter_rows(year, "F_5500_SF", variant):
+            k = norm_key(r.get("SF_SPONS_EIN"), r.get("SF_PLAN_NUM"))
+            if k not in keys or r.get("ACK_ID") in seen:
+                continue
+            rec = dol_bulk._sf_record(r, year, variant)
+            if rec["filing_status"] not in dol_bulk.STATUS_RANK:
+                continue
+            seen.add(r["ACK_ID"])
+            out.setdefault(k, []).append(rec)
+    return out
+
+
 def _prior_row(conn, ein: str, year: int, pn: str | None = None):
     """The most recent earlier row of the EIN (of the plan, when ``pn`` is given);
     failing that, its nearest later one, so a year recovered before a plan's
@@ -702,6 +759,9 @@ def build_record(conn, year: int, ret: dict, sched: dict, now: str) -> dict:
         sector = sector or (fa.NAICS_SECTORS.get(naics[:2], "") if naics else "")
     if year >= VERIFIED_NAICS_FROM and ret["ein"] in VERIFIED_NAICS:
         naics = VERIFIED_NAICS[ret["ein"]]
+        sector = fa.NAICS_SECTORS.get(naics[:2], "")
+    if (ret["ein"], ret["pn"]) in PLAN_NAICS:
+        naics = PLAN_NAICS[(ret["ein"], ret["pn"])]
         sector = fa.NAICS_SECTORS.get(naics[:2], "")
     zip_code = ret["sponsor_zip"]
     if hit and hit[1] and hit[2]:
@@ -777,6 +837,60 @@ def classify(conn, year: int, returns: dict):
     return db_year, new_rows, returning, dupes, excluded, gone
 
 
+def tracked_returns_left_out(conn, year: int, returns: dict, sf_returns: dict | None = None):
+    """Returns of plans tracked the year before that the code or address test
+    leaves out this year, so a plan that moved state or dropped its ESOP code is
+    reviewed rather than silently lost. classify() skips such a return without a
+    word unless a reviewed list covers it: Abt Global's 2025 ESOP return, mailed
+    from Maryland, and Brait Builders' renamed 2025 plan went unreported until
+    the December 2026 audit.
+
+    ``sf_returns`` adds the plans' 5500-SF returns (sf_returns_for_keys). A plan
+    stored this year under a new EIN or plan number (form5500_analysis.plan_key)
+    is not reported under its old one.
+
+    Returns (review, reviewed): ``review`` lists (key, rec, why) for returns no
+    reviewed list covers; ``reviewed`` the ones KNOWN_NOT_TRACKED or a False
+    MA_BASED_OVERRIDES entry already decides, for the report.
+    """
+    db_year = {fa.plan_key(e, p) for e, p in conn.execute(
+        "SELECT ein, plan_num FROM form5500_filings WHERE filing_year=? AND is_esop=1", (year,))}
+    prior = {norm_key(e, p) for e, p in conn.execute(
+        "SELECT ein, plan_num FROM form5500_filings WHERE filing_year=? AND is_esop=1",
+        (year - 1,))}
+    review, reviewed = [], []
+    for key in sorted(prior):
+        if fa.plan_key(*key) in db_year:
+            continue
+        lst = list(returns.get(key, [])) + list((sf_returns or {}).get(key, []))
+        if not lst:
+            continue
+        rec = dol_bulk.canonical_return(year, lst)
+        if dol_bulk.plan_year(rec["plan_year_begin"]) != str(year):
+            continue
+        coded = dol_bulk.has_esop_code(rec["codes"]) or is_reviewed_esop(key[0], key[1], year)
+        ma = is_ma_based(key[0], key[1], year, rec)
+        hit = _ma_override(key[0], key[1], year)
+        seen_by_classify = any(x["ack_id"] == rec["ack_id"] for x in returns.get(key, []))
+        if coded and (ma or hit) and seen_by_classify:
+            continue  # classify() buckets it (counted, or EXCLUDED by the override)
+        why = not_tracked_reason(key[0], key[1], year, rec["plan_name"])
+        if why:
+            reviewed.append((key, rec, why))
+        elif hit and not hit[1]:
+            reviewed.append((key, rec, f"not Massachusetts-based: {hit[3]}"))
+        elif not coded:
+            review.append((key, rec, f"tracked for {year - 1}; this return carries no ESOP code "
+                                     f"(codes {rec['codes'] or '-'}): {rec['plan_name']}"))
+        elif ma or hit:
+            review.append((key, rec, f"tracked for {year - 1}; this year's return is a "
+                                     f"{rec['form']} the code test does not read: {rec['plan_name']}"))
+        else:
+            review.append((key, rec, f"tracked for {year - 1}; this return is mailed from "
+                                     f"{rec['sponsor_city']}, {rec['state']} {rec['sponsor_zip']}"))
+    return review, reviewed
+
+
 def verify(year: int, db_year: dict, returns: dict, sched: dict):
     mismatches, overrides = [], []
     for key, row in db_year.items():
@@ -850,14 +964,22 @@ def main():
         sys.exit(0)
     conn = sqlite3.connect(DB_PATH)
     conn.row_factory = sqlite3.Row
+    # The year's tracked plans and the year before's, so a plan whose new return
+    # dropped its ESOP code or moved state is read and reported, not lost.
     db_keys = {norm_key(e, p) for e, p in conn.execute(
-        "SELECT ein, plan_num FROM form5500_filings WHERE filing_year=? AND is_esop=1", (y,))}
+        "SELECT ein, plan_num FROM form5500_filings WHERE filing_year IN (?, ?) AND is_esop=1",
+        (y, y - 1))}
     returns, sched = gather(y, db_keys)
     sf = sf_esop_returns(y)
     print(f"    F_5500: {sum(len(v) for v in returns.values())} returns "
           f"({len(returns)} plans); 5500-SF: {len(sf)}; schedules joined: {len(sched)}")
 
     db_year, new_rows, returning, dupes, excluded, gone = classify(conn, y, returns)
+    prior_keys = {norm_key(e, p) for e, p in conn.execute(
+        "SELECT ein, plan_num FROM form5500_filings WHERE filing_year=? AND is_esop=1", (y - 1,))}
+    review, reviewed = tracked_returns_left_out(conn, y, returns,
+                                                sf_returns_for_keys(y, prior_keys))
+    excluded += reviewed
 
     print(f"\n=== {y} coverage vs DB ===")
     print(f"  DOL bulk MA ESOP plans : {len(returns)}")
@@ -867,6 +989,7 @@ def main():
     print(f"  possible dupes (NOT importable): {len(dupes)}")
     print(f"  deliberately excluded  : {len(excluded)}")
     print(f"  in DB but not in bulk  : {len(gone)}")
+    print(f"  tracked {y - 1}, left out by the code or address test (REVIEW): {len(review)}")
     for key, rec, why in excluded:
         print(f"    EXCLUDED: {rec['sponsor_name']} EIN={rec['ein_raw']} PN={rec['pn_raw']} - {why}")
     for bucket, lst in (("NEW", new_rows), ("RETURNING", returning)):
@@ -876,6 +999,8 @@ def main():
                   f"partcp={rec['total_participants']}")
     for key, rec, why in dupes:
         print(f"    DUPE?: {rec['sponsor_name']} EIN={rec['ein_raw']} PN={rec['pn_raw']} - {why}")
+    for key, rec, why in review:
+        print(f"    REVIEW: {rec['sponsor_name']} EIN={rec['ein_raw']} PN={rec['pn_raw']} - {why}")
     for k in gone:
         r = db_year[k]
         print(f"    DB-only: {r['sponsor_name']} EIN={r['ein']} PN={r['plan_num']} "
@@ -930,6 +1055,9 @@ def main():
                         rec["pn_raw"], rec["form"], rec["total_participants"], why])
         for key, rec, why in excluded:
             w.writerow(["EXCLUDED", rec["sponsor_name"], rec["sponsor_city"], rec["ein_raw"],
+                        rec["pn_raw"], rec["form"], rec["total_participants"], why])
+        for key, rec, why in review:
+            w.writerow(["REVIEW", rec["sponsor_name"], rec["sponsor_city"], rec["ein_raw"],
                         rec["pn_raw"], rec["form"], rec["total_participants"], why])
         for k in gone:
             r = db_year[k]

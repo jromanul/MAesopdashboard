@@ -167,4 +167,5 @@ If your copy shows 119 active / 133 filed plans, or a `meta.dol_release` of
 September 30, 2026, it predates the December 2026 refresh (DOL's December 1, 2026
 release); re-fetch. That refresh added Hobbs Madison's late-filed 2024 return and
 both L.S. Starrett ESOPs' amended 2024 returns, which report 165 and 272 active
-participants where the originals reported none.
+participants where the originals reported none, and took CourtSmart Digital
+Systems' amended 2024 return (assets $15.6M -> $19.3M).

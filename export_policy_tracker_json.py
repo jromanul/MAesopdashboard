@@ -78,7 +78,7 @@ def build():
         "active_plans": len(active),
         "filed_plans": len(filed),
         "excluded_inactive": len(filed) - len(active),
-        "ksop_plans": sum(1 for r in filed if r.get("is_ksop")),
+        "ksop_plans": sum(1 for r in active if r.get("is_ksop")),  # the block's basis
         "total_participants": total_parts,
         "total_active_participants": total_active,
         "total_assets": round(total_assets),
